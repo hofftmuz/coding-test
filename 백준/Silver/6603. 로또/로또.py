@@ -1,24 +1,29 @@
 import sys
 input = sys.stdin.readline
-from itertools import combinations
-l = []
 
-while 1:
-    if len(l) != 0 and l[-1][0] == 0:
+
+
+while True:
+    k, *s = map(int, input().split())
+    if k == 0:
         break
-    tmp = list(map(int, input().split()))
-    l.append(tmp)
+    
+    ls=[]
+    ans = []
 
-l.pop()
+    def dfs(n, ls):
+        if len(ls) == 6:
+            ans.append(' '.join(map(str, ls)))
+            return
+        if 6-len(ls) > k-n:
+            return
+        
+        ls.append(s[n])
+        dfs(n+1, ls)
 
-answer = []
-for ls in l:
-    s = ls[1:]
-    for x in combinations(s, 6):
-        answer.append(x)
-    answer.append(" ")
+        ls.pop()
+        dfs(n+1, ls)
 
-answer.pop()
-
-for r in answer:
-    print(*r)
+    dfs(0, ls)
+    print('\n'.join(ans))
+    print()
